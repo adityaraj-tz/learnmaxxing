@@ -1,0 +1,28 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg-top: #3a1f7a;
+  --color-bg-bottom: #1d1147;
+  --color-accent: #ffd23f;
+  --color-ink: #1d1147;
+  --color-answer-a: #d42a46;
+  --color-answer-b: #0f7f74;
+  --color-answer-c: #f59e0b;
+  --color-answer-d: #6a45f5;
+  --font-display: var(--font-nunito);
+}
+
+body {
+  min-height: 100dvh;
+  background: linear-gradient(160deg, var(--color-bg-top), var(--color-bg-bottom));
+  color: #ffffff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

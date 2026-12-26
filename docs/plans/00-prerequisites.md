@@ -16,6 +16,20 @@ Legend: ✅ already done (checked on this machine on 2026-12-14) · ⬜ to do
 
 Nothing else is needed for Plan 1. Local Supabase supplies its own keys, and Plan 1 Task 4 writes `.env.local` for you.
 
+## Before Plan 2
+
+- Plan 2 task 1: host header (Dashboard link + Sign out) on every host page. Spec 01 requires sign-out to be available everywhere; today only /dashboard has it.
+
+## Before first `db push` (and Plan 3)
+
+| | Task | Why | Time |
+|---|---|---|---|
+| ⬜ | Raise the hosted **anonymous sign-in rate limit** (Authentication → Rate Limits) | the default 30/h/IP throttles a class on shared Wi-Fi | 1 min |
+| ⬜ | Confirm the hosted **email OTP length is 6** | the sign-in form asks for 6 digits | 1 min |
+| ⬜ | Paste the email template **subjects** as well as the bodies | the template files carry both | 2 min |
+| ⬜ | **Never run `supabase config push`** with this `config.jsonc` | its local 1000/h rate limits would go to production | — |
+| ⬜ | Fold the schema hardening into the unpushed migrations before the first push: `\s` trimming checks, `update of name, owner_id` on `topics_private_name_check`, a pinned `search_path` on the trigger functions, FK indexes, `(select auth.uid())` / `(select public.is_host())` wrapping in policies, and `revoke all` on the game tables from anon and authenticated | pushed migrations are hard to change | 30 min |
+
 ## Before Plan 3 — Live game with friends over the internet
 
 Local testing in several browser tabs works without these. **Playing with friends on their own phones** needs the site online:
